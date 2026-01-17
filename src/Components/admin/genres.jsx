@@ -27,7 +27,7 @@ const Genres = () => {
   const fetchGenres = async () => {
     try {
       const res = await axios.get(
-        'https://librarymanagement-ry5j.onrender.com/api/Genre',
+        'http://192.168.29.53:8080/api/Genre',
         {
           headers: { Authorization: `Bearer ${token}` },
         }
@@ -55,7 +55,7 @@ const Genres = () => {
     if (window.confirm('Are you sure you want to delete this genre?')) {
       try {
         await axios.delete(
-          `https://librarymanagement-ry5j.onrender.com/api/Genre/${id}`,
+          `http://192.168.29.53:8080/api/Genre/${id}`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -75,14 +75,14 @@ const Genres = () => {
     try {
       if (isEditing) {
         await axios.put(
-          'https://librarymanagement-ry5j.onrender.com/api/Genre',
+          'http://192.168.29.53:8080/api/Genre',
           { genreId: editGenreId, ...formData },
           { headers: { Authorization: `Bearer ${token}` } }
         );
         toast.success('✅ Genre updated successfully!');
       } else {
         await axios.post(
-          'https://librarymanagement-ry5j.onrender.com/api/Genre',
+          'http://192.168.29.53:8080/api/Genre',
           formData,
           {
             headers: { Authorization: `Bearer ${token}` },

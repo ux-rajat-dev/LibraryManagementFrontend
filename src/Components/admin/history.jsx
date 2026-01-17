@@ -25,7 +25,7 @@ const History = () => {
     const fetchHistory = async () => {
       try {
         const res = await axios.get(
-          'https://librarymanagement-ry5j.onrender.com/api/borrowtransaction',
+          'http://192.168.29.53:8080/api/borrowtransaction',
           config
         );
         const returnedOnly = res.data.filter(

@@ -27,7 +27,7 @@ const Register = () => {
 
     try {
       const res = await axios.post(
-        'https://librarymanagement-ry5j.onrender.com/api/User/register',
+        'http://192.168.29.53:8080/api/user/register',
         formData
       );
       setMessage('Registration successful ✅');
@@ -112,6 +112,19 @@ const Register = () => {
               {message}
             </p>
           )}
+          <p className="text-center text-xs mt-4 text-gray-500 font-body leading-relaxed">
+  This is a demo environment. Please do not modify any settings. <br />
+  Facing registration issues? Contact me on{" "}
+  <a
+    href="https://wa.me/917024410033?text=Hi%2C%20I%E2%80%99m%20facing%20a%20registration%20issue%20in%20the%20Library%20Management%20System%20demo%20application.%20Could%20you%20please%20help%20me%3F"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-green-600 font-medium hover:underline"
+  >
+    WhatsApp
+  </a>
+</p>
+
         </form>
 
         {/* Link to Login */}

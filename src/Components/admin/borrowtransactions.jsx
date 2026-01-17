@@ -47,15 +47,15 @@ const BorrowTransactions = () => {
       try {
         const [usersRes, booksRes, txRes] = await Promise.all([
           axios.get(
-            'https://librarymanagement-ry5j.onrender.com/api/user',
+            'http://192.168.29.53:8080/api/user',
             config
           ),
           axios.get(
-            'https://librarymanagement-ry5j.onrender.com/api/Book',
+            'http://192.168.29.53:8080/api/Book',
             config
           ),
           axios.get(
-            'https://librarymanagement-ry5j.onrender.com/api/borrowtransaction',
+            'http://192.168.29.53:8080/api/borrowtransaction',
             config
           ),
         ]);
@@ -126,7 +126,7 @@ const BorrowTransactions = () => {
       };
 
       await axios.post(
-        'https://librarymanagement-ry5j.onrender.com/api/borrowtransaction/borrow',
+        'http://192.168.29.53:8080/api/borrowtransaction/borrow',
         payload,
         config
       );
@@ -135,7 +135,7 @@ const BorrowTransactions = () => {
       setIsBorrowModalOpen(false);
 
       const txRes = await axios.get(
-        'https://librarymanagement-ry5j.onrender.com/api/borrowtransaction',
+        'http://192.168.29.53:8080/api/borrowtransaction',
         config
       );
       setTransactions(txRes.data);
@@ -166,7 +166,7 @@ const BorrowTransactions = () => {
 
     try {
       await axios.put(
-        'https://librarymanagement-ry5j.onrender.com/api/borrowtransaction/return',
+        'http://192.168.29.53:8080/api/borrowtransaction/return',
         payload,
         config
       );
@@ -175,7 +175,7 @@ const BorrowTransactions = () => {
       setIsReturnModalOpen(false);
 
       const txRes = await axios.get(
-        'https://librarymanagement-ry5j.onrender.com/api/borrowtransaction',
+        'http://192.168.29.53:8080/api/borrowtransaction',
         config
       );
       setTransactions(txRes.data);

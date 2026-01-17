@@ -30,7 +30,7 @@ const UserDashboard = () => {
     const fetchGenres = async () => {
       try {
         const res = await axios.get(
-          'https://librarymanagement-ry5j.onrender.com/api/Genre'
+          'http://192.168.29.53:8080/api/Genre'
         );
 
         setGenres(res.data);
@@ -48,7 +48,7 @@ const UserDashboard = () => {
       try {
         const conn = new HubConnectionBuilder()
           .withUrl(
-            'https://librarymanagement-ry5j.onrender.com/notificationHub',
+            'http://192.168.29.53:8080/notificationHub',
             {
               accessTokenFactory: () => localStorage.getItem('token'),
               transport: HttpTransportType.WebSockets,
@@ -63,14 +63,14 @@ const UserDashboard = () => {
           // Refetch books
           try {
             const booksRes = await axios.get(
-              'https://librarymanagement-ry5j.onrender.com/api/Book'
+              'http://192.168.29.53:8080/api/Book'
             );
             setBooks(booksRes.data);
             // Refetch borrowings
             const token = localStorage.getItem('token');
             const userEmail = localStorage.getItem('email');
             const borrowRes = await axios.get(
-              'https://librarymanagement-ry5j.onrender.com/api/borrowtransaction',
+              'http://192.168.29.53:8080/api/borrowtransaction',
               { headers: { Authorization: `Bearer ${token}` } }
             );
             setBorrowings(
@@ -112,7 +112,7 @@ const UserDashboard = () => {
     const fetchBooks = async () => {
       try {
         const res = await axios.get(
-          'https://librarymanagement-ry5j.onrender.com/api/Book'
+          'http://192.168.29.53:8080/api/Book'
         );
         setBooks(res.data);
       } catch (error) {
@@ -155,7 +155,7 @@ const UserDashboard = () => {
       };
 
       await axios.post(
-        'https://librarymanagement-ry5j.onrender.com/api/borrowtransaction/borrow',
+        'http://192.168.29.53:8080/api/borrowtransaction/borrow',
         payload,
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -200,7 +200,7 @@ const UserDashboard = () => {
         const userEmail = localStorage.getItem('email');
 
         const response = await fetch(
-          'https://librarymanagement-ry5j.onrender.com/api/borrowtransaction',
+          'http://192.168.29.53:8080/api/borrowtransaction',
           {
             headers: { Authorization: `Bearer ${token}` },
           }
