@@ -47,15 +47,15 @@ const BorrowTransactions = () => {
       try {
         const [usersRes, booksRes, txRes] = await Promise.all([
           axios.get(
-            'http://192.168.29.53:8080/api/user',
+            'https://doc-implementing-crop-exec.trycloudflare.com/api/user',
             config
           ),
           axios.get(
-            'http://192.168.29.53:8080/api/Book',
+            'https://doc-implementing-crop-exec.trycloudflare.com/api/Book',
             config
           ),
           axios.get(
-            'http://192.168.29.53:8080/api/borrowtransaction',
+            'https://doc-implementing-crop-exec.trycloudflare.com/api/borrowtransaction',
             config
           ),
         ]);
@@ -126,7 +126,7 @@ const BorrowTransactions = () => {
       };
 
       await axios.post(
-        'http://192.168.29.53:8080/api/borrowtransaction/borrow',
+        'https://doc-implementing-crop-exec.trycloudflare.com/api/borrowtransaction/borrow',
         payload,
         config
       );
@@ -135,7 +135,7 @@ const BorrowTransactions = () => {
       setIsBorrowModalOpen(false);
 
       const txRes = await axios.get(
-        'http://192.168.29.53:8080/api/borrowtransaction',
+        'https://doc-implementing-crop-exec.trycloudflare.com/api/borrowtransaction',
         config
       );
       setTransactions(txRes.data);
@@ -166,7 +166,7 @@ const BorrowTransactions = () => {
 
     try {
       await axios.put(
-        'http://192.168.29.53:8080/api/borrowtransaction/return',
+        'https://doc-implementing-crop-exec.trycloudflare.com/api/borrowtransaction/return',
         payload,
         config
       );
@@ -175,7 +175,7 @@ const BorrowTransactions = () => {
       setIsReturnModalOpen(false);
 
       const txRes = await axios.get(
-        'http://192.168.29.53:8080/api/borrowtransaction',
+        'https://doc-implementing-crop-exec.trycloudflare.com/api/borrowtransaction',
         config
       );
       setTransactions(txRes.data);

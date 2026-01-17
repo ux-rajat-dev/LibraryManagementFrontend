@@ -27,7 +27,7 @@ const UserManagement = () => {
   const fetchUsers = async () => {
     try {
       const res = await axios.get(
-        'http://192.168.29.53:8080/api/user',
+        'https://doc-implementing-crop-exec.trycloudflare.com/api/user',
         {
           headers: { Authorization: `Bearer ${token}` },
         }
@@ -65,7 +65,7 @@ const UserManagement = () => {
       try {
         // Perform the delete request
         const response = await axios.delete(
-          `http://192.168.29.53:8080/api/user/${id}`,
+          `https://doc-implementing-crop-exec.trycloudflare.com/api/user/${id}`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -100,7 +100,7 @@ const UserManagement = () => {
         payload.userId = editUserId;
         delete payload.passwordHash; // avoid changing password on edit
         await axios.put(
-          'http://192.168.29.53:8080/api/user',
+          'https://doc-implementing-crop-exec.trycloudflare.com/api/user',
           payload,
           {
             headers: { Authorization: `Bearer ${token}` },
@@ -109,7 +109,7 @@ const UserManagement = () => {
         toast.success('✅ User updated successfully!');
       } else {
         await axios.post(
-          'http://192.168.29.53:8080/api/user',
+          'https://doc-implementing-crop-exec.trycloudflare.com/api/user',
           payload,
           {
             headers: { Authorization: `Bearer ${token}` },

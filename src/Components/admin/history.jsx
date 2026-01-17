@@ -25,7 +25,7 @@ const History = () => {
     const fetchHistory = async () => {
       try {
         const res = await axios.get(
-          'http://192.168.29.53:8080/api/borrowtransaction',
+          'https://doc-implementing-crop-exec.trycloudflare.com/api/borrowtransaction',
           config
         );
         const returnedOnly = res.data.filter(

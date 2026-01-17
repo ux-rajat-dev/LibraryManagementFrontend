@@ -27,7 +27,7 @@ const Register = () => {
 
     try {
       const res = await axios.post(
-        'http://192.168.29.53:8080/api/user/register',
+        'https://doc-implementing-crop-exec.trycloudflare.com/api/user/register',
         formData
       );
       setMessage('Registration successful ✅');
