@@ -27,7 +27,7 @@ const Register = () => {
 
     try {
       const res = await axios.post(
-        'https://doc-implementing-crop-exec.trycloudflare.com/api/user/register',
+        'https://korean-fan-saw-consult.trycloudflare.com/api/user/register',
         formData
       );
       setMessage('Registration successful ✅');

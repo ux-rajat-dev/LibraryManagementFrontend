@@ -47,15 +47,15 @@ const BorrowTransactions = () => {
       try {
         const [usersRes, booksRes, txRes] = await Promise.all([
           axios.get(
-            'https://doc-implementing-crop-exec.trycloudflare.com/api/user',
+            'https://korean-fan-saw-consult.trycloudflare.com/api/user',
             config
           ),
           axios.get(
-            'https://doc-implementing-crop-exec.trycloudflare.com/api/Book',
+            'https://korean-fan-saw-consult.trycloudflare.com/api/Book',
             config
           ),
           axios.get(
-            'https://doc-implementing-crop-exec.trycloudflare.com/api/borrowtransaction',
+            'https://korean-fan-saw-consult.trycloudflare.com/api/borrowtransaction',
             config
           ),
         ]);
@@ -126,7 +126,7 @@ const BorrowTransactions = () => {
       };
 
       await axios.post(
-        'https://doc-implementing-crop-exec.trycloudflare.com/api/borrowtransaction/borrow',
+        'https://korean-fan-saw-consult.trycloudflare.com/api/borrowtransaction/borrow',
         payload,
         config
       );
@@ -135,7 +135,7 @@ const BorrowTransactions = () => {
       setIsBorrowModalOpen(false);
 
       const txRes = await axios.get(
-        'https://doc-implementing-crop-exec.trycloudflare.com/api/borrowtransaction',
+        'https://korean-fan-saw-consult.trycloudflare.com/api/borrowtransaction',
         config
       );
       setTransactions(txRes.data);
@@ -166,7 +166,7 @@ const BorrowTransactions = () => {
 
     try {
       await axios.put(
-        'https://doc-implementing-crop-exec.trycloudflare.com/api/borrowtransaction/return',
+        'https://korean-fan-saw-consult.trycloudflare.com/api/borrowtransaction/return',
         payload,
         config
       );
@@ -175,7 +175,7 @@ const BorrowTransactions = () => {
       setIsReturnModalOpen(false);
 
       const txRes = await axios.get(
-        'https://doc-implementing-crop-exec.trycloudflare.com/api/borrowtransaction',
+        'https://korean-fan-saw-consult.trycloudflare.com/api/borrowtransaction',
         config
       );
       setTransactions(txRes.data);

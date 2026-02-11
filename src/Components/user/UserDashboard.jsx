@@ -30,7 +30,7 @@ const UserDashboard = () => {
     const fetchGenres = async () => {
       try {
         const res = await axios.get(
-          'https://doc-implementing-crop-exec.trycloudflare.com/api/Genre'
+          'https://korean-fan-saw-consult.trycloudflare.com/api/Genre'
         );
 
         setGenres(res.data);
@@ -48,7 +48,7 @@ const UserDashboard = () => {
       try {
         const conn = new HubConnectionBuilder()
           .withUrl(
-            'https://doc-implementing-crop-exec.trycloudflare.com/notificationHub',
+            'https://korean-fan-saw-consult.trycloudflare.com/notificationHub',
             {
               accessTokenFactory: () => localStorage.getItem('token'),
               transport: HttpTransportType.WebSockets,
@@ -63,14 +63,14 @@ const UserDashboard = () => {
           // Refetch books
           try {
             const booksRes = await axios.get(
-              'https://doc-implementing-crop-exec.trycloudflare.com/api/Book'
+              'https://korean-fan-saw-consult.trycloudflare.com/api/Book'
             );
             setBooks(booksRes.data);
             // Refetch borrowings
             const token = localStorage.getItem('token');
             const userEmail = localStorage.getItem('email');
             const borrowRes = await axios.get(
-              'https://doc-implementing-crop-exec.trycloudflare.com/api/borrowtransaction',
+              'https://korean-fan-saw-consult.trycloudflare.com/api/borrowtransaction',
               { headers: { Authorization: `Bearer ${token}` } }
             );
             setBorrowings(
@@ -112,7 +112,7 @@ const UserDashboard = () => {
     const fetchBooks = async () => {
       try {
         const res = await axios.get(
-          'https://doc-implementing-crop-exec.trycloudflare.com/api/Book'
+          'https://korean-fan-saw-consult.trycloudflare.com/api/Book'
         );
         setBooks(res.data);
       } catch (error) {
@@ -155,7 +155,7 @@ const UserDashboard = () => {
       };
 
       await axios.post(
-        'https://doc-implementing-crop-exec.trycloudflare.com/api/borrowtransaction/borrow',
+        'https://korean-fan-saw-consult.trycloudflare.com/api/borrowtransaction/borrow',
         payload,
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -200,7 +200,7 @@ const UserDashboard = () => {
         const userEmail = localStorage.getItem('email');
 
         const response = await fetch(
-          'https://doc-implementing-crop-exec.trycloudflare.com/api/borrowtransaction',
+          'https://korean-fan-saw-consult.trycloudflare.com/api/borrowtransaction',
           {
             headers: { Authorization: `Bearer ${token}` },
           }

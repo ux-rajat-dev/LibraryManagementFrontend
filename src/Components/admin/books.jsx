@@ -37,7 +37,7 @@ const Books = () => {
     const fetchBooks = async () => {
       try {
         const res = await axios.get(
-          'https://doc-implementing-crop-exec.trycloudflare.com/api/Book',
+          'https://korean-fan-saw-consult.trycloudflare.com/api/Book',
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -53,10 +53,10 @@ const Books = () => {
     const fetchDropdowns = async () => {
       try {
         const [authorRes, genreRes] = await Promise.all([
-          axios.get('https://doc-implementing-crop-exec.trycloudflare.com/api/Author', {
+          axios.get('https://korean-fan-saw-consult.trycloudflare.com/api/Author', {
             headers: { Authorization: `Bearer ${token}` },
           }),
-          axios.get('https://doc-implementing-crop-exec.trycloudflare.com/api/Genre', {
+          axios.get('https://korean-fan-saw-consult.trycloudflare.com/api/Genre', {
             headers: { Authorization: `Bearer ${token}` },
           }),
         ]);
@@ -101,7 +101,7 @@ const Books = () => {
     if (window.confirm('Are you sure you want to delete this book?')) {
       try {
         await axios.delete(
-          `https://doc-implementing-crop-exec.trycloudflare.com/api/Book/${id}`,
+          `https://korean-fan-saw-consult.trycloudflare.com/api/Book/${id}`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -121,7 +121,7 @@ const Books = () => {
     try {
       if (isEditing) {
         await axios.put(
-          'https://doc-implementing-crop-exec.trycloudflare.com/api/Book',
+          'https://korean-fan-saw-consult.trycloudflare.com/api/Book',
           {
             bookId: editBookId,
             ...formData,
@@ -134,7 +134,7 @@ const Books = () => {
         toast.success('✅ Book updated successfully!');
       } else {
         await axios.post(
-          'https://doc-implementing-crop-exec.trycloudflare.com/api/Book',
+          'https://korean-fan-saw-consult.trycloudflare.com/api/Book',
           formData,
           {
             headers: { Authorization: `Bearer ${token}` },
@@ -148,7 +148,7 @@ const Books = () => {
       setEditBookId(null);
 
       const res = await axios.get(
-        'https://doc-implementing-crop-exec.trycloudflare.com/api/Book',
+        'https://korean-fan-saw-consult.trycloudflare.com/api/Book',
         {
           headers: { Authorization: `Bearer ${token}` },
         }

@@ -27,7 +27,7 @@ const Genres = () => {
   const fetchGenres = async () => {
     try {
       const res = await axios.get(
-        'https://doc-implementing-crop-exec.trycloudflare.com/api/Genre',
+        'https://korean-fan-saw-consult.trycloudflare.com/api/Genre',
         {
           headers: { Authorization: `Bearer ${token}` },
         }
@@ -55,7 +55,7 @@ const Genres = () => {
     if (window.confirm('Are you sure you want to delete this genre?')) {
       try {
         await axios.delete(
-          `https://doc-implementing-crop-exec.trycloudflare.com/api/Genre/${id}`,
+          `https://korean-fan-saw-consult.trycloudflare.com/api/Genre/${id}`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -75,14 +75,14 @@ const Genres = () => {
     try {
       if (isEditing) {
         await axios.put(
-          'https://doc-implementing-crop-exec.trycloudflare.com/api/Genre',
+          'https://korean-fan-saw-consult.trycloudflare.com/api/Genre',
           { genreId: editGenreId, ...formData },
           { headers: { Authorization: `Bearer ${token}` } }
         );
         toast.success('✅ Genre updated successfully!');
       } else {
         await axios.post(
-          'https://doc-implementing-crop-exec.trycloudflare.com/api/Genre',
+          'https://korean-fan-saw-consult.trycloudflare.com/api/Genre',
           formData,
           {
             headers: { Authorization: `Bearer ${token}` },
